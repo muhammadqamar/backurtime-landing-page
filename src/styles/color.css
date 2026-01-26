@@ -1,0 +1,119 @@
+@theme {
+  /* black */
+  --color-primitives-black: rgba(8, 21, 29, 1); /*#08151D */
+  --color-primitives-black-80: rgba(8, 21, 29, 0.8);
+  --color-primitives-black-50: rgba(8, 21, 29, 0.5);
+  /* white */
+  --color-primitives-white: #ffffff;
+  --color-primitives-white-80: rgba(255, 255, 255, 0.8);
+  --color-primitives-white-30: rgba(255, 255, 255, 0.3);
+  --color-primitives-white-20: rgba(255, 255, 255, 0.2);
+  --color-primitives-white-10: rgba(255, 255, 255, 0.1);
+  --color-primitives-white-05: rgba(255, 255, 255, 0.05);
+  /* gray */
+  --color-primitives-gray-900: #262f38;
+  --color-primitives-gray-400: #807f8b;
+  --color-primitives-gray-200: #dcdcdc;
+  --color-primitives-gray-300: #dddddf;
+  /* green */
+  --color-primitives-green: #00ffea;
+  /* semantic  color*/
+  --color-semantic-secondary-violet: #08081d;
+  --color-semantic-secondary-blue: #08101d;
+  --color-semantic-red-error: #ff4167;
+  /* green gradient */
+
+  --color-green-gradient-01: linear-gradient(
+    97.44deg,
+    #90d2f6 5.72%,
+    #00b7c4 38.32%,
+    #00edda 84.96%,
+    #c2e8fd 110.09%
+  );
+  --color-green-gradient-02: linear-gradient(
+    97.44deg,
+    #90d2f6 5.72%,
+    #009faa 38.32%,
+    #00cdbd 84.96%,
+    #c2e8fd 110.09%
+  );
+
+  --color-green-gradient-light: linear-gradient(
+    180deg,
+    #a0dbf0 0%,
+    #00ffea 100%
+  );
+  /* gradient white */
+  --color-bg-card-gradient: linear-gradient(
+    89.93deg,
+    rgba(255, 255, 255, 0.15) 0.04%,
+    rgba(255, 255, 255, 0.05) 107.08%
+  );
+
+  --color-card-stroke-gradients: linear-gradient(
+    89.99deg,
+    #ffffff 8.89%,
+    rgba(255, 255, 255, 0.2) 41.08%,
+    #8caabd 99.99%
+  );
+
+  --color-bg-badge-gradients:
+    linear-gradient(180deg, #020d1a 0%, #08151d 100%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.1) 77.6%
+    );
+  --color-bg-gradient: linear-gradient(
+    180deg,
+    #08151d 0%,
+    #00242a 50%,
+    rgba(8, 21, 29, 0) 100%
+  );
+  --color-image-gradient-black: linear-gradient(
+    291.16deg,
+    rgba(0, 0, 0, 0) 39.17%,
+    rgba(0, 0, 0, 0.3) 81.86%
+  );
+
+  --color-gold-gradient: linear-gradient(
+    90deg,
+    #fffca8 -0.05%,
+    #fdb836 31.2%,
+    #fdc966 75.92%,
+    #f1dc83 100.02%
+  );
+}
+
+@layer utilities {
+  .bg-green-gradient-01 {
+    background: var(--color-green-gradient-01);
+  }
+
+  .bg-green-gradient-02 {
+    background: var(--color-green-gradient-02);
+  }
+
+  .bg-green-gradient-light {
+    background: var(--color-green-gradient-light);
+  }
+  .bg-card-gradient {
+    background: var(--color-bg-card-gradient);
+  }
+  .bg-badge-gradients {
+    background: var(--color-bg-badge-gradients);
+  }
+  .bg-gradient {
+    background: var(--color-bg-gradient);
+  }
+  .bg-card-stroke-gradients {
+    background: var(--color-card-stroke-gradients);
+  }
+
+  .bg-color-image-gradient-black {
+    background: var(--color-image-gradient-black);
+  }
+  .bg-gold-gradient {
+    background: var(--color-gold-gradient);
+  }
+}

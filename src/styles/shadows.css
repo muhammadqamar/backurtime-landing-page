@@ -1,0 +1,11 @@
+@theme {
+  /* text shadow */
+  --text-shadow-green-sm: 1px 2px 0px 0px rgba(35, 63, 50, 0.5);
+  --text-shadow-green-fade:
+    1px 6px 20px rgba(0, 255, 234, 0.6), 0px 0px 8px rgba(255, 255, 255, 0.5);
+  /* shadow */
+  --shadow-green-lg: 0px 0px 80px 0px rgba(0, 255, 234, 0.15);
+  --shadow-black-25-inset: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) inset;
+  /* drop shadow  icons */
+  --drop-shadow-white-10: 0px 4px 20px rgba(235, 255, 253, 1);
+}
