@@ -1,3 +1,4 @@
+import Image from "next/image";
 import FaqSection from "../components/FaqSection";
 import Heading from "../components/Heading";
 import HeroSection from "../components/HeroSection";
@@ -22,7 +23,36 @@ export default function Home() {
           </div>
         </div>
       </div>
+      {/*  */}
+      <div className="w-full relative min-h-[337px] rounded-[48px] shadow-black-01-inset grid grid-cols-2 ">
+        <div className="relative z-1">
+          <h1 className="font-cinzel font-bold text-[48px] leading-[122%] uppercase text-center bg-[linear-gradient(89.99deg,#FFFFFF_41.08%,#8CAABD_99.99%)] text-transparent bg-clip-text">
+            The Papino's Tale
+          </h1>
+          <h3>Greetings, traveler</h3>
+          <p>
+            I am Papino, a Spuffy, and a keeper of moments. I've watched as your
+            world's precious resource your time slips away. We built Backurtime
+            to bring balance, allowing you to reclaim your moments and transform
+            them into valuable rewards
+          </p>
+        </div>
+        <Image
+          src="/images/character-image.png"
+          alt="bg"
+          width={357}
+          height={40}
+          className="object-contain drop-shadow-green-01 relative z-1 ml-auto"
+        />
+        <Image
+          src="/images/story-banner-bg.svg"
+          alt="bg"
+          fill
+          className="object-cover rounded-[48px] "
+        />
+      </div>
 
+      {/*  */}
       <div className="w-full max-w-360 mx-auto px-8">
         <Heading
           title="Subscriptions"
@@ -30,6 +60,11 @@ export default function Home() {
           text="Suscribtion owners or co-subscribers, everyone wins. Share Time, save money, and earn monthly bonuses."
           className="mb-11"
         />
+
+        <div className="w-full grid grid-cols-2">
+          <div className="w-full relative "></div>
+          <div className=""></div>
+        </div>
       </div>
       {/*  */}
       <div className="w-full max-w-360 mx-auto px-8">
