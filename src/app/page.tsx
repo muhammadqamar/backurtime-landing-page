@@ -3,7 +3,38 @@ import FaqSection from "../components/FaqSection";
 import Heading from "../components/Heading";
 import HeroSection from "../components/HeroSection";
 import RewardSection from "../components/RewardSection";
+import StatsSection from "../components/StatsSection";
+import StorySection from "../components/StorySection";
+import SubscriptionSection from "../components/SubscriptionSection";
 
+const StatsData = [
+  { value: "500k", description: "Smart users who share better to earn more" },
+  { value: "€ 5,000", description: "Value of the biggest prize won" },
+  {
+    value: "2,3M+",
+    description: "Total Time saved by the Backurtime community",
+  },
+  {
+    value: "27m 12s",
+    description: "Average time until user makes first cashout",
+  },
+];
+const SubscriptionData = [
+  {
+    subtitle: "For Owners",
+    title: "Offer your subscriptions",
+    text: "Share the seats you don’t use and let them work for you. Help the community save, and you’ll earn monthly rewards in return.",
+    ImageSrc: "/images/goldbadge.png",
+    backgroundImageSrc: "/images/works-card-4.svg",
+  },
+  {
+    subtitle: "For Co-subscribers",
+    title: "Join a subscription",
+    text: "Join a subscription and make your Time go further. Enjoy premium services for less, earn monthly rewards, and take part in a community where sharing creates real value.",
+    ImageSrc: "/images/green-badge.png",
+    backgroundImageSrc: "/images/works-card-1.svg",
+  },
+];
 export default function Home() {
   return (
     <main className="w-full  pt-8 ">
@@ -11,63 +42,37 @@ export default function Home() {
         <HeroSection />
         <RewardSection />
       </div>
-      <div className="w-full py-[128px] bg-gradient">
-        <div className="w-full max-w-360 mx-auto px-22">
-          <div className="w-[210px] flex flex-col justify-center items-center gap-3">
-            <h1 className="font-cinzel font-bold text-[48px] leading-[122%] uppercase text-center bg-[linear-gradient(97.44deg,#90D2F6_5.72%,#00B7C4_38.32%,#00EDDA_84.96%,#C2E8FD_110.09%)] text-transparent bg-clip-text">
-              500k
-            </h1>
-            <p className="font-inter font-normal text-sm leading-[150%] text-primitives-white-80 text-center">
-              Smart users who share better to earn more
-            </p>
-          </div>
-        </div>
+      <StatsSection stats={StatsData} />
+      {/*  */}
+      <div className="px-8">
+        <StorySection />
       </div>
       {/*  */}
-      <div className="w-full relative min-h-[337px] rounded-[48px] shadow-black-01-inset grid grid-cols-2 ">
-        <div className="relative z-1">
-          <h1 className="font-cinzel font-bold text-[48px] leading-[122%] uppercase text-center bg-[linear-gradient(89.99deg,#FFFFFF_41.08%,#8CAABD_99.99%)] text-transparent bg-clip-text">
-            The Papino's Tale
-          </h1>
-          <h3>Greetings, traveler</h3>
-          <p>
-            I am Papino, a Spuffy, and a keeper of moments. I've watched as your
-            world's precious resource your time slips away. We built Backurtime
-            to bring balance, allowing you to reclaim your moments and transform
-            them into valuable rewards
-          </p>
-        </div>
-        <Image
-          src="/images/character-image.png"
-          alt="bg"
-          width={357}
-          height={40}
-          className="object-contain drop-shadow-green-01 relative z-1 ml-auto"
-        />
-        <Image
-          src="/images/story-banner-bg.svg"
-          alt="bg"
-          fill
-          className="object-cover rounded-[48px] "
-        />
-      </div>
-
-      {/*  */}
-      <div className="w-full max-w-360 mx-auto px-8">
+      <div className="w-full max-w-360 mx-auto px-8 pt-16">
         <Heading
           title="Subscriptions"
           heading="Save time by Sharing Subscriptions"
           text="Suscribtion owners or co-subscribers, everyone wins. Share Time, save money, and earn monthly bonuses."
           className="mb-11"
+          textclass="!w-full"
+          headingclass="md:w-[600px]"
         />
 
-        <div className="w-full grid grid-cols-2">
-          <div className="w-full relative "></div>
-          <div className=""></div>
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 mb-8 lg:mt-14 lg:mb-16">
+          {SubscriptionData.map((item, index) => (
+            <SubscriptionSection
+              key={index}
+              subtitle={item.subtitle}
+              title={item.title}
+              text={item.text}
+              ImageSrc={item.ImageSrc}
+              backgroundImageSrc={item.backgroundImageSrc}
+            />
+          ))}
         </div>
       </div>
       {/*  */}
-      <div className="w-full max-w-360 mx-auto px-8">
+      <div className="w-full max-w-360 mx-auto px-8 pb-16">
         <Heading
           title="FAQ"
           heading="Frequently Asked Questions"
