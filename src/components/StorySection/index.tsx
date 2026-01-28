@@ -50,7 +50,7 @@ const StorySection: React.FC<StorySectionProps> = ({
         alt="character"
         width={357}
         height={40}
-        className=" relative md:absolute object-contain drop-shadow-green-01 z-10 ml-auto right-0 sm:right-10 lg:right-22.5 -bottom-5.25"
+        className="relative md:absolute object-contain drop-shadow-green-01 z-10 ml-auto right-0 sm:right-10 lg:right-22.5 -bottom-5.25"
       />
       <Image
         src={backgroundImageSrc}

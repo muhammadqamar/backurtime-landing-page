@@ -57,8 +57,7 @@
     #8caabd 99.99%
   );
 
-  --color-bg-badge-gradients:
-    linear-gradient(180deg, #020d1a 0%, #08151d 100%),
+  --color-bg-badge-gradients: linear-gradient(180deg, #020d1a 0%, #08151d 100%),
     linear-gradient(
       180deg,
       rgba(255, 255, 255, 0) 50%,
