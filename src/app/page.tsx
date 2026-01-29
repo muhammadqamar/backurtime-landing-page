@@ -10,6 +10,7 @@ import HowItWorks from "../components/HowItWorks";
 import EarnReward from "../components/EarnReward";
 import ServicePillButton from "../components/servicePillButton";
 import FeatureCards from "../components/FeatureCards";
+import TimeKeepers from "../components/TimeKeepers";
 
 const SubscriptionData = [
   {
@@ -107,14 +108,14 @@ const ServicePillData = [
 export default function Home() {
   return (
     <main className="w-full  pt-8 ">
-      <div className="w-full max-w-360 mx-auto px-8">
+      <div className="w-full max-w-360 mx-auto px-4 lg:px-8">
         <HeroSection />
         <RewardSection />
       </div>
       {/*  */}
       <StatsSection />
       {/* Story Section */}
-      <div className="px-8">
+      <div className="px-4 lg:px-8">
         <StorySection />
       </div>
       <div
@@ -123,7 +124,7 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-gradient pointer-events-none" />
         {/* Subscription Section */}
-        <div className="relative z-9999 w-full max-w-360 mx-auto px-8 pt-16">
+        <div className="relative z-9999 w-full max-w-360 mx-auto px-4 lg:px-8 pt-16">
           <Heading
             title="Subscriptions"
             heading="Save time by Sharing Subscriptions"
@@ -170,7 +171,7 @@ export default function Home() {
         <FeatureCards />
       </div>
       {/* How it Works */}
-      <div className="w-full mx-auto px-8 pt-16 mb-16">
+      <div className="w-full mx-auto px-4 lg:px-8 pt-16 mb-16">
         <Heading
           title="How it works?"
           heading="The Path to Rewards"
@@ -193,7 +194,7 @@ export default function Home() {
         </div>
       </div>
       {/* Earn Rewards */}
-      <div className="w-full mx-auto px-8 lg:pt-16">
+      <div className="w-full mx-auto px-4 lg:px-8 lg:pt-16">
         <Heading
           title="Earn Rewards"
           className="mb-8 sm:mb-14"
@@ -202,15 +203,33 @@ export default function Home() {
         />
         <EarnReward />
       </div>
-      {/* Faq */}
-      <div className="w-full max-w-360 mx-auto px-8 pb-16 pt-16">
-        <Heading
-          title="FAQ"
-          heading="Frequently Asked Questions"
-          text="We've compiled a list of commonly asked questions to provide you with quick and informative answers."
-          className="mb-11"
-        />
-        <FaqSection />
+      {/*  */}
+      <div
+        className="relative bg-no-repeat bg-center bg-cover"
+        style={{ backgroundImage: "url('/images/bg-image-gradient.png')" }}
+      >
+        <div
+          className="relative bg-no-repeat bg-center bg-cover"
+          // style={{ backgroundImage: "url('/images/blue-star.png')" }}
+        >
+          <div className="pt-16">
+            <div className="absolute inset-0 bg-gradient-2 pointer-events-none" />
+            <div className="w-full max-w-360 mx-auto px-4 lg:px-8 pb-16 relative">
+              <Heading
+                title="FAQ"
+                heading="Frequently Asked Questions"
+                text="We've compiled a list of commonly asked questions to provide you with quick and informative answers."
+                className="mb-11"
+              />
+              <FaqSection />
+            </div>
+
+            {/*  */}
+            <div className="w-full mx-auto px-4 lg:pt-16 lg:px-8">
+              <TimeKeepers />
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   );

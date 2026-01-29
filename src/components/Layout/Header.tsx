@@ -11,11 +11,11 @@ const Header = () => {
   return (
     <header
       className={cn(
-        "w-full max-w-360 px-9 sm:px-14",
+        "w-full max-w-360 px-4 sm:px-14",
         "absolute top-8 sm:top-14 left-1/2 -translate-x-1/2 z-999 transition-all duration-250 "
       )}
     >
-      <div className=" transition-all duration-250 w-full py-2 sm:py-4 px-4 sm:px-8 rounded-[48px] sm:rounded-[32px] flex items-center justify-between lg:flex-row flex-col gap-12 lg:gap-7 bg-card-gradient">
+      <div className=" transition-all duration-250 w-full py-2 sm:py-4 px-4 sm:px-8 rounded-[24px] sm:rounded-[32px] flex items-center justify-between lg:flex-row flex-col gap-12 lg:gap-7 bg-card-gradient">
         <div className="flex items-center justify-between lg:w-max w-full ">
           <div className="flex items-center gap-2 sm:gap-4">
             <Image

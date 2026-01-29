@@ -19,7 +19,7 @@ const HeroSection = () => {
         src="/images/hero-bg.svg"
         alt="bg image"
         fill
-        className="object-cover rounded-[48px]"
+        className="object-cover rounded-[24px] sm:rounded-[48px]"
       />
       <Image
         src="/images/hero-left.png"

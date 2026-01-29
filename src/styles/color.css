@@ -10,6 +10,8 @@
   --color-primitives-white-20: rgba(255, 255, 255, 0.2);
   --color-primitives-white-10: rgba(255, 255, 255, 0.1);
   --color-primitives-white-05: rgba(255, 255, 255, 0.05);
+  --color-primitives-white-06: rgba(255, 255, 255, 1);
+
   /* gray */
   --color-primitives-gray-900: #262f38;
   --color-primitives-gray-400: #807f8b;
@@ -82,6 +84,18 @@
     #fdc966 75.92%,
     #f1dc83 100.02%
   );
+  --color-bg-gradient-2: linear-gradient(
+    180deg,
+    #08151d 0%,
+    rgba(8, 21, 29, 0.2) 47.12%,
+    #08151d 100%
+  );
+
+  --color-border-image-gradient: linear-gradient(
+    89.99deg,
+    #ffffff 41.08%,
+    #8caabd 99.99%
+  );
 }
 
 @layer utilities {
@@ -105,6 +119,9 @@
   .bg-gradient {
     background: var(--color-bg-gradient);
   }
+  .bg-gradient-2 {
+    background: var(--color-bg-gradient-2);
+  }
   .bg-card-stroke-gradients {
     background: var(--color-card-stroke-gradients);
   }
@@ -114,5 +131,8 @@
   }
   .bg-gold-gradient {
     background: var(--color-gold-gradient);
+  }
+  .border-gradient {
+    background: var(--color-border-image-gradient);
   }
 }
