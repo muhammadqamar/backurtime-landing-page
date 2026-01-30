@@ -1,0 +1,17 @@
+.slick-slider .slick-track {
+  /* display: flex !important; */
+  /* gap: 0px !important; */
+}
+
+.center .slick-center.slick-slide {
+  background-color: rgba(255, 255, 255, 0.266) !important;
+  /* margin-top: 0 !important;
+  transform: rotate(0deg); */
+}
+
+/* .slick-slide {
+  margin-top: 40px;
+}
+.slick-slide[data-index="-1"] {
+  transform: rotate(-5deg);
+} */

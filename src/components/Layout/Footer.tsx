@@ -5,8 +5,8 @@ import { pages } from "./data";
 
 const Footer = () => {
   return (
-    <footer className="w-full shadow-green-lg bg-primitives-black mt-16">
-      <div className="rounded-t-[24px] sm:rounded-t-[48px] w-full max-w-360 mx-auto sm:px-9 xl:px-22 sm:pt-14 sm:pb-7 p-4 grid grid-cols-1 gap-8 sm:gap-12">
+    <footer className="w-full shadow-green-lg bg-primitives-black mt-16 rounded-t-[24px] sm:rounded-t-[48px]">
+      <div className=" w-full max-w-360 mx-auto sm:px-9 xl:px-22 sm:pt-14 sm:pb-7 p-4 grid grid-cols-1 gap-8 sm:gap-12">
         <div className="w-full flex items-start lg:items-center justify-between gap-8 max-sm:flex-col">
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Image

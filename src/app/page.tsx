@@ -115,7 +115,7 @@ export default function Home() {
       {/*  */}
       <StatsSection />
       {/* Story Section */}
-      <div className="px-4 lg:px-8">
+      <div className="w-full max-w-360 mx-auto px-4 lg:px-8">
         <StorySection />
       </div>
       <div
@@ -171,7 +171,7 @@ export default function Home() {
         <FeatureCards />
       </div>
       {/* How it Works */}
-      <div className="w-full mx-auto px-4 lg:px-8 pt-16 mb-16">
+      <div className="w-full max-w-360 mx-auto px-4 lg:px-8 pt-16 mb-16">
         <Heading
           title="How it works?"
           heading="The Path to Rewards"
@@ -194,7 +194,7 @@ export default function Home() {
         </div>
       </div>
       {/* Earn Rewards */}
-      <div className="w-full mx-auto px-4 lg:px-8 lg:pt-16">
+      <div className="w-full max-w-360 mx-auto px-4 lg:px-8 lg:pt-16">
         <Heading
           title="Earn Rewards"
           className="mb-8 sm:mb-14"
@@ -225,7 +225,7 @@ export default function Home() {
             </div>
 
             {/*  */}
-            <div className="w-full mx-auto px-4 lg:pt-16 lg:px-8">
+            <div className="w-full max-w-360 mx-auto px-4 lg:pt-16 lg:px-8">
               <TimeKeepers />
             </div>
           </div>
