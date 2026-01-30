@@ -1,26 +1,26 @@
 export const pages = [
   {
     name: "Our story",
-    path: "/",
+    path: "#our-story",
   },
   {
     name: "How it works?",
-    path: "/",
+    path: "#How-it-works",
   },
   {
     name: "Community",
-    path: "/",
+    path: "#community",
   },
   {
     name: "Features",
-    path: "/",
+    path: "#features",
   },
   {
     name: "Testimonials",
-    path: "/",
+    path: "#testimonials",
   },
   {
     name: "FAQ",
-    path: "/",
+    path: "#faq",
   },
 ];

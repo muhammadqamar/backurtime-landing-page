@@ -5,7 +5,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Heading from "../Heading";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
 
 const cards = [
   {
@@ -41,15 +40,181 @@ const cards = [
 ];
 
 const FeatureCards = () => {
-  const [activeSlide, setActiveSlide] = useState(2); // Start with middle card
+  const centerIndex = Math.floor(cards.length / 2);
+  const [activeSlide, setActiveSlide] = useState<number>(centerIndex);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef<boolean>(false);
+  const dragStartXRef = useRef<number>(0);
+  const dragThreshold: number = 50; // Minimum drag distance to trigger slide change
+  const wheelTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Navigation handlers
   const movePrev = () => setActiveSlide((prev) => Math.max(0, prev - 1));
   const moveNext = () =>
     setActiveSlide((prev) => Math.min(cards.length - 1, prev + 1));
 
+  // Mouse drag support for desktop
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleMouseDown = (e: MouseEvent) => {
+      isDraggingRef.current = true;
+      dragStartXRef.current = e.clientX;
+      e.preventDefault();
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDraggingRef.current) return;
+
+      const dragDistance = dragStartXRef.current - e.clientX;
+
+      // Optional: Add visual feedback during drag
+      if (Math.abs(dragDistance) > 10) {
+        container.style.cursor = "grabbing";
+      }
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      if (!isDraggingRef.current) return;
+
+      const dragEndX = e.clientX;
+      const dragDistance = dragStartXRef.current - dragEndX;
+
+      // Reset cursor
+      container.style.cursor = "";
+
+      if (Math.abs(dragDistance) > dragThreshold) {
+        if (dragDistance > 0) {
+          moveNext();
+        } else {
+          movePrev();
+        }
+      }
+
+      isDraggingRef.current = false;
+    };
+
+    // Handle mouse leaving the container while dragging
+    const handleMouseLeave = () => {
+      if (isDraggingRef.current) {
+        container.style.cursor = "";
+        isDraggingRef.current = false;
+      }
+    };
+
+    // Cast handlers to EventListener for addEventListener
+    container.addEventListener("mousedown", handleMouseDown as EventListener);
+    container.addEventListener("mousemove", handleMouseMove as EventListener);
+    container.addEventListener("mouseup", handleMouseUp as EventListener);
+    container.addEventListener("mouseleave", handleMouseLeave);
+
+    // Cleanup
+    return () => {
+      container.removeEventListener(
+        "mousedown",
+        handleMouseDown as EventListener,
+      );
+      container.removeEventListener(
+        "mousemove",
+        handleMouseMove as EventListener,
+      );
+      container.removeEventListener("mouseup", handleMouseUp as EventListener);
+      container.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [moveNext, movePrev, dragThreshold]);
+
+  // Combined touch support (works with both touch and mouse on touch devices)
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isTouchDragging = false;
+    const SWIPE_THRESHOLD = 50;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isTouchDragging = true;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isTouchDragging) return;
+      e.preventDefault(); // Prevent scrolling while dragging
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!isTouchDragging) return;
+
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      // Only consider horizontal swipes (more horizontal than vertical)
+      if (
+        Math.abs(diffX) > Math.abs(diffY) &&
+        Math.abs(diffX) > SWIPE_THRESHOLD
+      ) {
+        if (diffX > 0) {
+          // Swipe left = move next
+          moveNext();
+        } else {
+          // Swipe right = move prev
+          movePrev();
+        }
+      }
+
+      isTouchDragging = false;
+    };
+
+    // Add touch events with proper casting
+    container.addEventListener(
+      "touchstart",
+      handleTouchStart as EventListener,
+      {
+        passive: true,
+      },
+    );
+    container.addEventListener("touchmove", handleTouchMove as EventListener, {
+      passive: false,
+    });
+    container.addEventListener("touchend", handleTouchEnd as EventListener);
+
+    // Cleanup
+    return () => {
+      container.removeEventListener(
+        "touchstart",
+        handleTouchStart as EventListener,
+      );
+      container.removeEventListener(
+        "touchmove",
+        handleTouchMove as EventListener,
+      );
+      container.removeEventListener(
+        "touchend",
+        handleTouchEnd as EventListener,
+      );
+    };
+  }, [moveNext, movePrev]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (wheelTimeoutRef.current) {
+        clearTimeout(wheelTimeoutRef.current);
+      }
+    };
+  }, []);
   return (
-    <div className="relative z-[9999] pt-16 pb-32 lg:py-16 overflow-hidden  text-white">
+    <div
+      ref={containerRef}
+      className="relative z-[9999] pt-16 pb-32 lg:py-16 text-white select-none"
+      style={{ userSelect: "none" }}
+    >
       <Heading
         title="Features"
         heading="The Backurtime Experience"
@@ -58,66 +223,49 @@ const FeatureCards = () => {
         textclass="!w-full"
       />
 
-      <div className="relative w-full max-w-7xl mx-auto h-[700px] flex items-center justify-center">
-        {/* The Slider Track */}
-        <div className="relative w-full flex items-center justify-center">
-          {cards.map((card, i) => {
-            const distance = i - activeSlide;
-            const absDistance = Math.abs(distance);
+      <div
+        className="relative w-full max-w-7xl mx-auto h-[554px] flex items-center justify-center"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {cards.map((card, i) => {
+          const distance = i - activeSlide;
+          const absDistance = Math.abs(distance);
 
-            // --- YOUR CUSTOM FORMULAS ---
-            // 0 -> 40 -> 100 -> 180...
-            const marginTopValue =
-              20 * Math.pow(absDistance, 2) + 20 * absDistance;
+          const verticalShift =
+            20 * Math.pow(absDistance, 2) + 20 * absDistance;
+          const rotation = distance < 0 ? -5 * absDistance : 5 * absDistance;
+          const horizontalShift = distance * 330;
+          const zShift = -100 * absDistance;
+          const scale = 1;
+          const opacity = 1;
 
-            // 0 -> 5 -> 15 -> 30...
-            const rotationAmount =
-              2.5 * Math.pow(absDistance, 2) + 2.5 * absDistance;
-            const finalRotation =
-              distance < 0 ? rotationAmount * -1 : rotationAmount;
-
-            // Horizontal spread (Adjust 280 to make cards tighter or wider)
-            const horizontalShift = distance * 280;
-
-            return (
-              <div
-                key={i}
-                onClick={() => setActiveSlide(i)}
-                className={cn(
-                  "absolute transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]",
-                  "cursor-pointer select-none",
-                )}
-                style={{
-                  transform: `translateX(${horizontalShift}px) rotate(${finalRotation}deg) scale(${1 - absDistance * 0.05})`,
-                  marginTop: `${marginTopValue}px`,
-                  zIndex: 100 - absDistance,
-                  opacity: absDistance > 3 ? 0 : absDistance > 2 ? 0.4 : 1,
-                  filter: `blur(${absDistance * 1.5}px)`,
-                }}
-              >
-                <Card {...card} />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Custom Navigation Controls */}
-        <div className="absolute bottom-4 flex gap-8 z-[200]">
-          <button
-            onClick={movePrev}
-            disabled={activeSlide === 0}
-            className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 disabled:opacity-30 transition-all"
-          >
-            ←
-          </button>
-          <button
-            onClick={moveNext}
-            disabled={activeSlide === cards.length - 1}
-            className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 disabled:opacity-30 transition-all"
-          >
-            →
-          </button>
-        </div>
+          return (
+            <div
+              key={i}
+              onClick={() => setActiveSlide(i)}
+              className={cn(
+                "absolute cursor-pointer select-none",
+                "transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]",
+              )}
+              style={{
+                transform: `
+                  translate3d(${horizontalShift}px, ${verticalShift}px, ${zShift}px)
+                  rotate(${rotation}deg)
+                  scale(${scale})
+                `,
+                opacity,
+                zIndex: 100 - absDistance,
+                willChange: "transform",
+                // Prevent text selection during drag
+                WebkitUserSelect: "none",
+                MozUserSelect: "none",
+                msUserSelect: "none",
+              }}
+            >
+              <Card {...card} />
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -133,26 +281,35 @@ const Card = ({
   image: string;
   title: string;
   subtitle: string;
-  text: string;
+  text: React.ReactNode;
 }) => {
   return (
-    <div className="w-[300px] p-2 rounded-[42px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl origin-bottom transition-shadow hover:shadow-gold-500/20">
-      <div className="w-full h-60 rounded-[38px] relative overflow-hidden mb-4">
-        <Image src={image} alt={title} fill className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+    <div
+      className={cn(
+        "w-72.75 p-2 h-full md:h-fit rounded-[42px] bg-primitives-white-10 grid grid-cols-1 gap-[7.54px] sm:gap-5 relative overflow-hidden",
+      )}
+    >
+      <div className="w-full h-40 lg:h-63 rounded-[38px] relative overflow-hidden z-1">
+        <Image src={image} alt="backurtime" fill className="object-cover" />
+        <div className="absolute top-0 left-0 w-full h-full bg-color-image-gradient-black z-1" />
       </div>
-
-      <div className="px-4 pb-6 flex flex-col items-center text-center">
-        <h4 className="font-cinzel font-bold text-2xl text-white uppercase mb-2">
+      <div className="w-full px-[7.54px] sm:px-4 sm:pb-1.75 relative z-1 flex flex-col items-center">
+        <h4 className="font-cinzel font-bold text-[20px] md:text-[24px] text-center uppercase leading-[122%] tracking-[0%] text-white mb-[2.51px] sm:mb-1">
           {title}
         </h4>
-        <span className="font-inter font-bold text-sm text-gray-400 mb-3 leading-tight">
+        <span className="font-inter text-center font-bold text-[14px] leading-[140%] md:leading-[150%] tracking-[0%] text-primitives-gray-200">
           {subtitle}
         </span>
-        <p className="font-inter text-xs text-gray-400 leading-relaxed opacity-80">
+        <p className="font-inter text-center whitespace-break-spaces font-normal text-[14px] leading-[140%] md:leading-[150%] tracking-[0%] text-primitives-gray-200">
           {text}
         </p>
       </div>
+
+      <div
+        className={cn(
+          "absolute top-68 left-1/2 -translate-x-1/2 h-35 w-68.75 backdrop-blur-[136.1px] opacity-[0.3] blur-[68px] bg-gold-gradient",
+        )}
+      />
     </div>
   );
 };

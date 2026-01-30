@@ -12,7 +12,7 @@ const Header = () => {
     <header
       className={cn(
         "w-full max-w-360 px-4 sm:px-14",
-        "absolute top-8 sm:top-14 left-1/2 -translate-x-1/2 z-999 transition-all duration-250 "
+        "absolute top-8 sm:top-14 left-1/2 -translate-x-1/2 z-999 transition-all duration-250 ",
       )}
     >
       <div className=" transition-all duration-250 w-full py-2 sm:py-4 px-4 sm:px-8 rounded-[24px] sm:rounded-[32px] flex items-center justify-between lg:flex-row flex-col gap-12 lg:gap-7 bg-card-gradient">
@@ -49,18 +49,22 @@ const Header = () => {
             "transition-all duration-250   transition-discrete",
             openMenu
               ? "flex opacity-100 scale-100"
-              : "hidden opacity-0 scale-0 lg:flex lg:opacity-100 lg:scale-100"
+              : "hidden opacity-0 scale-0 lg:flex lg:opacity-100 lg:scale-100",
           )}
         >
-          {pages.map((item, i) => (
-            <Link
-              key={i}
-              href={item.path}
-              className="font-inter font-normal text-sm sm:text-base leading-[140%] tracking-[1%] text-white"
-            >
-              {item.name}
-            </Link>
-          ))}
+          {pages.map((item, i) => {
+            const path = item.path.replace("#", "");
+
+            return (
+              <Link
+                key={i}
+                href={item.path}
+                className="font-inter font-normal text-sm sm:text-base leading-[140%] tracking-[1%] text-white"
+              >
+                {item.name}
+              </Link>
+            );
+          })}
         </div>
         <div
           className={cn(
@@ -68,17 +72,19 @@ const Header = () => {
             "transition-all duration-250   transition-discrete",
             openMenu
               ? "flex opacity-100 scale-100"
-              : "hidden opacity-0 scale-0 lg:flex lg:opacity-100 lg:scale-100"
+              : "hidden opacity-0 scale-0 lg:flex lg:opacity-100 lg:scale-100",
           )}
         >
           <Link
-            href="/"
+            href="https://backurtimenew.vercel.app/auth/sign-in"
             className="font-cinzel font-bold text-lg leading-[122%] text-white text-shadow-green-sm"
           >
             Sign in
           </Link>
 
-          <Button href="/">Sign Up</Button>
+          <Button href="https://backurtimenew.vercel.app/auth/sign-up">
+            Sign Up
+          </Button>
         </div>
       </div>
     </header>

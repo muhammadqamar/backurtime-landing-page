@@ -11,6 +11,8 @@ import EarnReward from "../components/EarnReward";
 import ServicePillButton from "../components/servicePillButton";
 import FeatureCards from "../components/FeatureCards";
 import TimeKeepers from "../components/TimeKeepers";
+import ServicePillSection from "../components/ServicePillSection";
+import { useSections } from "../util/section";
 
 const SubscriptionData = [
   {
@@ -59,55 +61,10 @@ const HowitworksData = [
     backgroundImageSrc: "/images/works-card-2.svg",
   },
 ];
-const ServicePillData = [
-  {
-    name: "HBO Max",
-    ImageSrc: "/logo/pill-logo.svg",
-  },
-  {
-    name: "Spotify",
-    ImageSrc: "/logo/pill-logo-1.svg",
-  },
-  {
-    name: "Apple Music",
-    ImageSrc: "/logo/pill-logo-2.svg",
-  },
-  {
-    name: "Netflix",
-    ImageSrc: "/logo/pill-logo-3.svg",
-  },
-  {
-    name: "YouTube",
-    ImageSrc: "/logo/pill-logo-4.svg",
-  },
-  {
-    name: "Disney+",
-    ImageSrc: "/logo/pill-logo-5.svg",
-  },
-  {
-    name: "Tidal",
-    ImageSrc: "/logo/pill-logo-6.svg",
-  },
-  {
-    name: "Peacock",
-    ImageSrc: "/logo/pill-logo-7.svg",
-  },
-  {
-    name: "SoundCloud",
-    ImageSrc: "/logo/pill-logo-8.svg",
-  },
-  {
-    name: "Vimeo",
-    ImageSrc: "/logo/pill-logo-9.svg",
-  },
-  {
-    name: "Paramount+",
-    ImageSrc: "/logo/pill-logo-10.svg",
-  },
-];
+
 export default function Home() {
   return (
-    <main className="w-full  pt-8 ">
+    <main className="w-full pt-8 overflow-x-hidden">
       <div className="w-full max-w-360 mx-auto px-4 lg:px-8">
         <HeroSection />
         <RewardSection />
@@ -115,7 +72,10 @@ export default function Home() {
       {/*  */}
       <StatsSection />
       {/* Story Section */}
-      <div className="w-full max-w-360 mx-auto px-4 lg:px-8">
+      <div
+        id="our-story"
+        className="w-full max-w-360 mx-auto px-4 lg:px-8 scroll-m-5"
+      >
         <StorySection />
       </div>
       <div
@@ -147,31 +107,15 @@ export default function Home() {
           </div>
         </div>
         {/* Service Pill Section */}
-        <div className="relative pt-16 pb-0 lg:py-16 flex flex-col gap-6 overflow-hidden">
-          <div className="w-full justify-center flex gap-4 md:gap-6">
-            {ServicePillData.map((item, index) => (
-              <ServicePillButton
-                key={index}
-                name={item.name}
-                logoSrc={item.ImageSrc}
-              />
-            ))}
-          </div>
-          <div className="w-full justify-center flex gap-4 md:gap-6">
-            {ServicePillData.map((item, index) => (
-              <ServicePillButton
-                key={index}
-                name={item.name}
-                logoSrc={item.ImageSrc}
-              />
-            ))}
-          </div>
-        </div>
+        <ServicePillSection />
         {/*  */}
         <FeatureCards />
       </div>
       {/* How it Works */}
-      <div className="w-full max-w-360 mx-auto px-4 lg:px-8 pt-16 mb-16">
+      <div
+        id="#how-it-work"
+        className="w-full max-w-360 mx-auto px-4 lg:px-8 pt-16 mb-16"
+      >
         <Heading
           title="How it works?"
           heading="The Path to Rewards"
@@ -214,7 +158,10 @@ export default function Home() {
         >
           <div className="pt-16">
             <div className="absolute inset-0 bg-gradient-2 pointer-events-none" />
-            <div className="w-full max-w-360 mx-auto px-4 lg:px-8 pb-16 relative">
+            <div
+              id="#faq"
+              className="w-full max-w-360 mx-auto px-4 lg:px-8 pb-16 relative"
+            >
               <Heading
                 title="FAQ"
                 heading="Frequently Asked Questions"

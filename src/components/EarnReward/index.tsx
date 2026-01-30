@@ -33,7 +33,9 @@ const EarnReward: React.FC<EarnRewardProps> = ({
             {subtext}
           </p>
         </div>
-        <Button href="/">{buttontext}</Button>
+        <Button href="https://backurtimenew.vercel.app/auth/sign-up">
+          {buttontext}
+        </Button>
       </div>
       <div className="relative flex items-center lg:items-end justify-center lg:justify-end rounded-[48px] z-10 lg:mr-12 px-4 md:px-0 xl:mr-14">
         <Image

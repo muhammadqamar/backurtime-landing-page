@@ -12,7 +12,9 @@ const HeroSection = () => {
           At Backurtime, your time is more valuable than your money. Test apps,
           share subscriptions, compete, and earn real rewards!
         </p>
-        <Button href="/">Start Now</Button>
+        <Button href="https://backurtimenew.vercel.app/auth/sign-in">
+          Start Now
+        </Button>
       </div>
 
       <Image

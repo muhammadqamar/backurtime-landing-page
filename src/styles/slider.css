@@ -1,17 +1,25 @@
-.slick-slider .slick-track {
-  /* display: flex !important; */
-  /* gap: 0px !important; */
+.scroll-left {
+  animation: scroll-left 30s infinite linear;
 }
 
-.center .slick-center.slick-slide {
-  background-color: rgba(255, 255, 255, 0.266) !important;
-  /* margin-top: 0 !important;
-  transform: rotate(0deg); */
+.scroll-right {
+  animation: scroll-right 30s linear infinite;
 }
 
-/* .slick-slide {
-  margin-top: 40px;
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
-.slick-slide[data-index="-1"] {
-  transform: rotate(-5deg);
-} */
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

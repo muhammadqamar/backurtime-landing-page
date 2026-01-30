@@ -27,7 +27,10 @@ const HowItWorks: React.FC<HowItWorksProps> = ({
           <p className="font-normal text-white text-[14px] sm:text-[16px] leading-[140%] tracking-[1%] font-inter text-center">
             {text}
           </p>
-          <Button href="/" className="mt-5">
+          <Button
+            href="https://backurtimenew.vercel.app/auth/sign-in"
+            className="mt-5"
+          >
             {buttontext}
           </Button>
         </div>

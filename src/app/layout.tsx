@@ -14,6 +14,8 @@ const interFont = Inter({
 
 export const metadata: Metadata = {
   title: "Backurtime",
+  description:
+    "At Backurtime, your time is more valuable than your money. Test apps, share subscriptions, compete, and earn real rewards!",
 };
 
 export default function RootLayout({
