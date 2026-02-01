@@ -20,7 +20,7 @@ const cards = [
 const RewardSection = () => {
   return (
     <div className="w-full relative -mt-8 lg:-mt-24 z-3 mb-8.25 sm:mb-0">
-      <div className="w-full max-w-272.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-7 lg:gap-14.5 mx-auto items-end place-items-center">
+      <div className="w-full max-w-272.5 grid  grid-cols-3 gap-2.5 md:gap-7 lg:gap-14.5 mx-auto items-end place-items-center">
         {cards.map((card, i) => (
           <Card {...card} key={i} gold={i % 2 == 0 ? false : true} />
         ))}
@@ -57,11 +57,11 @@ const Card = ({
   return (
     <div
       className={cn(
-        "w-full p-2 h-full lg:h-fit rounded-[42px] bg-primitives-white-10 grid grid-cols-1 gap-[7.54px] sm:gap-3 relative overflow-hidden",
-        gold ? "lg:mb-12" : ""
+        "w-full p-[2.51px] sm:p-2 h-full lg:h-fit rounded-4xl sm:rounded-[42px] bg-primitives-white-10 grid grid-cols-1 gap-[7.54px] sm:gap-3 relative overflow-hidden",
+        gold ? "lg:mb-12" : "",
       )}
     >
-      <div className="w-full h-40 lg:h-56.5 rounded-[38px] relative overflow-hidden z-1 ">
+      <div className="w-full h-[62.8px] lg:h-56.5 rounded-[17.59px] sm:rounded-[38px] relative overflow-hidden z-1 ">
         <div className="flex items-center justify-end gap-1.5 relative z-2 p-1.5 sm:p-4.5">
           <div className="size-8 rounded-full bg-primitives-black-50 flex items-center justify-center">
             <Image
@@ -136,7 +136,7 @@ const Card = ({
       <div
         className={cn(
           "absolute top-42.25 left-1/2 -translate-x-1/2 h-34.25 w-69 backdrop-blur-[136.1px] opacity-[0.3] blur-[68px]",
-          gold ? "bg-gold-gradient" : "bg-green-gradient-02"
+          gold ? "bg-gold-gradient" : "bg-green-gradient-02",
         )}
       />
     </div>

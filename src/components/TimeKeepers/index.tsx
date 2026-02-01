@@ -96,7 +96,7 @@ const TimeKeepers = () => {
       ([entry]) => {
         if (entry.isIntersecting) setInView(true);
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -105,7 +105,7 @@ const TimeKeepers = () => {
   return (
     <div
       ref={sectionRef}
-      className="w-full relative rounded-[32px] md:rounded-[48px] grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 bg-primitives-white-10 overflow-hidden"
+      className="w-full relative rounded-[32px] md:rounded-[48px] grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 bg-primitives-white-10 overflow-hidden backdrop-blur-[10px]"
     >
       {/* LEFT CONTENT */}
       <div className="px-4 md:pl-14 md:pr-14 lg:pr-0 pt-6 md:pt-16 pb-0 lg:py-16 flex flex-col items-start justify-center sm:gap-6 lg:max-w-127.5">

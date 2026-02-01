@@ -7,6 +7,7 @@
   --shadow-green-lg: 0px 0px 80px 0px rgba(0, 255, 234, 0.15);
   --shadow-black-25-inset: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) inset;
   --shadow-black-01-inset: 0px 4px 20px 0px rgba(255, 255, 255, 0.1) inset;
+  --shadow-white-02-inset: 0px -14px 80px rgba(255, 255, 255, 0.2) inset;
 
   /* drop shadow  icons */
   --drop-shadow-white-10: 0px 4px 20px rgba(235, 255, 253, 1);

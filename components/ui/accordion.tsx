@@ -20,7 +20,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "rounded-[24px]  bg-[linear-gradient(89.93deg,rgba(255,255,255,0.15)_0.04%,rgba(255,255,255,0.05)_107.08%)]",
+        "rounded-[24px]  bg-[linear-gradient(89.93deg,rgba(255,255,255,0.15)_0.04%,rgba(255,255,255,0.05)_107.08%)] backdrop-blur-[10px]",
         className,
       )}
       {...props}

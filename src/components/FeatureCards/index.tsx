@@ -212,7 +212,7 @@ const FeatureCards = () => {
   return (
     <div
       ref={containerRef}
-      className="relative z-[9999] pt-16 pb-32 lg:py-16 text-white select-none"
+      className="relative z-[9999] pt-16 pb-0 lg:py-16 text-white select-none"
       style={{ userSelect: "none" }}
     >
       <Heading
@@ -224,7 +224,7 @@ const FeatureCards = () => {
       />
 
       <div
-        className="relative w-full max-w-7xl mx-auto h-[554px] flex items-center justify-center"
+        className="relative w-full max-w-7xl mx-auto h-[384px] sm:h-[554px] flex items-center justify-center"
         style={{ transformStyle: "preserve-3d" }}
       >
         {cards.map((card, i) => {
@@ -307,7 +307,7 @@ const Card = ({
 
       <div
         className={cn(
-          "absolute top-68 left-1/2 -translate-x-1/2 h-35 w-68.75 backdrop-blur-[136.1px] opacity-[0.3] blur-[68px] bg-gold-gradient",
+          "absolute top-68 left-1/2 -z-1 -translate-x-1/2 h-35 w-68.75 backdrop-blur-[136.1px] opacity-[0.3] blur-[68px] bg-gold-gradient",
         )}
       />
     </div>

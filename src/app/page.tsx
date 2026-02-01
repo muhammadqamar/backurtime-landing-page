@@ -12,7 +12,6 @@ import ServicePillButton from "../components/servicePillButton";
 import FeatureCards from "../components/FeatureCards";
 import TimeKeepers from "../components/TimeKeepers";
 import ServicePillSection from "../components/ServicePillSection";
-import { useSections } from "../util/section";
 
 const SubscriptionData = [
   {
@@ -72,16 +71,14 @@ export default function Home() {
       {/*  */}
       <StatsSection />
       {/* Story Section */}
-      <div
+      <section
         id="our-story"
+        tabIndex={0}
         className="w-full max-w-360 mx-auto px-4 lg:px-8 scroll-m-5"
       >
         <StorySection />
-      </div>
-      <div
-        className="relative bg-no-repeat bg-center bg-cover"
-        // style={{ backgroundImage: "url('/images/blue-star.png')" }}
-      >
+      </section>
+      <div className="relative bg-no-repeat bg-center bg-cover">
         <div className="absolute inset-0 bg-gradient pointer-events-none" />
         {/* Subscription Section */}
         <div className="relative z-9999 w-full max-w-360 mx-auto px-4 lg:px-8 pt-16">
@@ -109,11 +106,13 @@ export default function Home() {
         {/* Service Pill Section */}
         <ServicePillSection />
         {/*  */}
-        <FeatureCards />
+        <section id="features">
+          <FeatureCards />
+        </section>
       </div>
       {/* How it Works */}
-      <div
-        id="#how-it-work"
+      <section
+        id="how-it-work"
         className="w-full max-w-360 mx-auto px-4 lg:px-8 pt-16 mb-16"
       >
         <Heading
@@ -136,9 +135,12 @@ export default function Home() {
             />
           ))}
         </div>
-      </div>
+      </section>
       {/* Earn Rewards */}
-      <div className="w-full max-w-360 mx-auto px-4 lg:px-8 lg:pt-16">
+      <section
+        id="community"
+        className="w-full max-w-360 mx-auto px-4 lg:px-8 lg:pt-16"
+      >
         <Heading
           title="Earn Rewards"
           className="mb-8 sm:mb-14"
@@ -146,7 +148,7 @@ export default function Home() {
           headingclass="md:w-full"
         />
         <EarnReward />
-      </div>
+      </section>
       {/*  */}
       <div
         className="relative bg-no-repeat bg-center bg-cover"
@@ -158,8 +160,8 @@ export default function Home() {
         >
           <div className="pt-16">
             <div className="absolute inset-0 bg-gradient-2 pointer-events-none" />
-            <div
-              id="#faq"
+            <section
+              id="faq"
               className="w-full max-w-360 mx-auto px-4 lg:px-8 pb-16 relative"
             >
               <Heading
@@ -169,12 +171,15 @@ export default function Home() {
                 className="mb-11"
               />
               <FaqSection />
-            </div>
+            </section>
 
             {/*  */}
-            <div className="w-full max-w-360 mx-auto px-4 lg:pt-16 lg:px-8">
+            <section
+              id="testimonials"
+              className="w-full max-w-360 mx-auto px-4 lg:pt-16 lg:px-8"
+            >
               <TimeKeepers />
-            </div>
+            </section>
           </div>
         </div>
       </div>
