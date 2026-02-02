@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Backurtime | Your Time is Valuable",
     description:
       "Test apps, share subscriptions, compete, and earn real rewards! Join the Backurtime community and start earning today.",
-    images: "/logo/og-image.png",
+    images: "/logo/og-image-2.png",
     url: "https://backurtime-landing-page.vercel.app/",
   },
 };
