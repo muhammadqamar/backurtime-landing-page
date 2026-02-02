@@ -13,9 +13,30 @@ const interFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Backurtime",
+  title: "Backurtime | Earn Rewards by Testing Apps & Sharing Subscriptions",
   description:
-    "At Backurtime, your time is more valuable than your money. Test apps, share subscriptions, compete, and earn real rewards!",
+    "At Backurtime, your time is more valuable than your money. Test apps, share subscriptions, compete, and earn real rewards today!",
+  keywords: [
+    "Backurtime",
+    "earn rewards online",
+    "app testing jobs",
+    "share subscriptions",
+    "get paid to test apps",
+    "passive income apps",
+    "subscription sharing platform",
+    "earn real money online",
+    "back your time",
+    "user testing rewards",
+    "digital rewards platform",
+    "competitive earning",
+  ].join(", "),
+  openGraph: {
+    title: "Backurtime | Your Time is Valuable",
+    description:
+      "Test apps, share subscriptions, compete, and earn real rewards! Join the Backurtime community and start earning today.",
+    images: "/logo/og-image.png",
+    url: "https://backurtime-landing-page.vercel.app/",
+  },
 };
 
 export default function RootLayout({

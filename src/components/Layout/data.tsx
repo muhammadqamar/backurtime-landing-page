@@ -5,7 +5,7 @@ export const pages = [
   },
   {
     name: "How it works?",
-    path: "#How-it-works",
+    path: "#how-it-work",
   },
   {
     name: "Community",
